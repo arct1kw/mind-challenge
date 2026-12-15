@@ -1,0 +1,9 @@
+{
+  "name": "MIND CHALLENGE",
+  "short_name": "MIND CHALLENGE",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#168cff",
+  "theme_color": "#3421a8",
+  "icons": []
+}
