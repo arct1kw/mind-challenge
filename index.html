@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#3421a8"><title>MIND CHALLENGE</title>
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="./manifest.json"><link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MIND CHALLENGE">
 <style>
 :root{--bg1:#168cff;--bg2:#b8eaff;--panel:#3020a8;--panel2:#4c39d7;--accent:#ffbd19;--pink:#d63cff;--text:#fff;--radius:22px}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);min-height:100vh;background:radial-gradient(circle at 20% 20%,#fff8 0 2px,transparent 3px),linear-gradient(145deg,var(--bg1),var(--bg2) 60%,#6bdbbd);background-attachment:fixed}
@@ -88,4 +88,4 @@ function nextQuestion(){current=makePuzzle();answered=false;$('feedback').textCo
 function choose(btn,v){if(answered)return;answered=true;let ok=v===current.ans;document.querySelectorAll('.answer').forEach(b=>{b.disabled=true;if(String(b.textContent)===String(current.ans))b.classList.add('good')});if(ok){score+=10;coins+=5;streak++;$('feedback').textContent=lang==='ru'?'Верно! +5 монет ⭐':'Correct! +5 coins ⭐'}else{streak=0;btn.classList.add('bad');$('feedback').textContent=(lang==='ru'?'Не совсем. ':'Not quite. ')+current.explain}completed++;persist();update();$('score').textContent=score;$('nextBtn').disabled=false}
 function hint(){if(!current)return;alert(current.explain)}
 update();drawMap();
-if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{});}</script></body></html>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').then(reg=>reg.update()).catch(()=>{});}</script></body></html>
